@@ -1,0 +1,173 @@
+Assignment 4
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Policy;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Multithreading
+{
+    class NegativeSalaryException : Exception
+    {
+        public NegativeSalaryException(string message) : base(message) { }
+    }
+
+
+    class InsufficientBalanceException : Exception
+    {
+        public InsufficientBalanceException(string message) : base(message) { }
+    }
+
+    class InvalidMarksException : Exception
+    {
+        public InvalidMarksException(string message) : base(message) { }
+    }
+
+
+    class Student
+    {
+        public int Marks { get; set; }
+
+        public void setMarks(int marks)
+        {
+            if (marks < 0 || marks > 100)
+                throw new InvalidMarksException("Marks must be between 0 and 100.");
+            Marks = marks;
+        }
+    }
+
+    internal class Program
+    {
+
+        //-----------------Question : 1
+
+        public static void ZeroDevision()
+        {
+            try {
+                Console.Write("Enter numerator: ");
+                int num1 = Convert.ToInt32(Console.ReadLine()); 
+
+                Console.WriteLine("Enter denominator: ");
+                int num2 = Convert.ToInt32(Console.ReadLine());
+
+                int result = num1 / num2;
+                Console.WriteLine("Result: " + result);
+            } catch (DivideByZeroException)
+            {
+                Console.WriteLine("Division by zero is not allowed.");
+            }
+            finally
+            {
+                Console.WriteLine("Execution completed.");
+            }
+        }
+
+        //-----------------Question : 2
+
+
+        public static void multiCatch()
+        {
+            try
+            {
+                Console.Write("Enter an integer: ");
+                int num = Convert.ToInt32(Console.ReadLine());
+
+                if (num == 10)
+                {
+                    throw new Exception("Simulated unexpected error.");
+                }
+
+                Console.WriteLine("You entered: " + num);
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("Input was not in a correct format.");
+            }
+            catch (OverflowException)
+            {
+                Console.WriteLine("The number entered is too large or too small.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("An unexpected error occurred: " + ex.Message);
+            }
+        }
+
+        //-----------------Question : 3
+
+        public static void CheckSalary()
+        {
+            try
+            {
+                Console.Write("Enter salary: ");
+                double salary = Convert.ToDouble(Console.ReadLine());
+
+                if (salary < 0)
+                    throw new NegativeSalaryException("Salary cannot be negative.");
+
+                Console.WriteLine("Salary is valid: " + salary);
+            }
+            catch (NegativeSalaryException ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+            }
+        }
+
+
+        //-----------------Question : 4
+
+        public static void withDraw()
+        {
+            double balance = 5000;
+
+            try
+            {
+                Console.Write("Enter amount to withdraw: ");
+
+                double amount = Convert.ToDouble(Console.ReadLine());
+
+                if (amount > balance)
+                    throw new InsufficientBalanceException("Insufficient balance for this withdrawal.");
+
+                balance -= amount;
+
+                Console.WriteLine("Withdraw successfull remining balance is: " + balance);
+            }
+            catch (InsufficientBalanceException ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+            }
+        }
+
+
+        //-----------------Question : 5
+
+        public static void validateMarks()
+        {
+            try
+            {
+                Console.Write("Enter student marks: ");
+
+                int marks = Convert.ToInt32(Console.ReadLine());
+
+                Student stu = new Student();
+                stu.setMarks(marks);
+
+                Console.WriteLine("Marks set successfully: " + stu.Marks);
+            }
+            catch (InvalidMarksException ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+            }
+        }
+        static void Main(string[] args)
+        {
+            ZeroDevision();
+            multiCatch();
+            CheckSalary();
+            withDraw();
+            validateMarks();
+        }
+    }
+}
